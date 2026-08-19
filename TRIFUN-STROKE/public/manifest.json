@@ -1,0 +1,19 @@
+{
+  "name": "Trifun Stroke - 3D Arcade Games",
+  "short_name": "Trifun Stroke",
+  "description": "Play 3D OXO, Tic-Tac-Toe, Bingo and UNO in Trifun Stroke against Smart AI or Pass & Play multiplayer.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

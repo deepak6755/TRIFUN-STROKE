@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --sat: env(safe-area-inset-top, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+  }
+
+  html, body {
+    background-color: #020617;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    overflow-x: hidden;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+    overscroll-behavior-y: none;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+/* Normal, clean UI font utilities */
+.font-brand {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-arcade {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-tech {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Mobile Safe Area Padding Utilities */
+.safe-top {
+  padding-top: max(env(safe-area-inset-top, 0px), 8px);
+}
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+}
+.safe-left {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+.safe-right {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Custom Scrollbar for Smooth Touch Drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* 3D Perspective & Depth Helpers */
+.perspective-800 {
+  perspective: 800px;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.perspective-1500 {
+  perspective: 1500px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* 3D Tactile Bingo Tile Effects */
+.cell-3d {
+  transform: translateZ(0);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45), 0 6px 12px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cell-3d:hover:not(:disabled) {
+  transform: translateY(-2px) translateZ(8px);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45), 0 10px 18px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.cell-3d:active:not(:disabled) {
+  transform: translateY(3px) translateZ(0);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.cell-3d-marked {
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.cell-3d-completed-sky {
+  box-shadow: 0 4px 0 #0284c7, 0 8px 20px rgba(56, 189, 248, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+.cell-3d-completed-indigo {
+  box-shadow: 0 4px 0 #4338ca, 0 8px 20px rgba(99, 102, 241, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+/* Tactile 3D Buttons */
+.btn-3d-sky {
+  box-shadow: 0 4px 0 #0284c7, 0 8px 20px rgba(56, 189, 248, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: all 0.12s ease-in-out;
+}
+.btn-3d-sky:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0284c7, 0 2px 8px rgba(56, 189, 248, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-3d-indigo {
+  box-shadow: 0 4px 0 #4338ca, 0 8px 20px rgba(99, 102, 241, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  transition: all 0.12s ease-in-out;
+}
+.btn-3d-indigo:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #4338ca, 0 2px 8px rgba(99, 102, 241, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Glassmorphism Frosted Transparent Containers */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-panel-subtle {
+  background: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.glass-card-reflection {
+  position: relative;
+  overflow: hidden;
+}
+.glass-card-reflection::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.08) 50%, transparent 60%);
+  pointer-events: none;
+  animation: glass-shimmer 8s infinite ease-in-out;
+}
+
+@keyframes glass-shimmer {
+  0% { transform: translateX(-50%); }
+  50% { transform: translateX(50%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Dynamic theme background grids */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(51, 65, 85, 0.4) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.theme-glass-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px), radial-gradient(rgba(56, 189, 248, 0.15) 1px, transparent 1px);
+  background-size: 32px 32px, 64px 64px;
+}
+
+.theme-synthwave-grid {
+  background-image: radial-gradient(rgba(217, 70, 239, 0.25) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.theme-emerald-grid {
+  background-image: radial-gradient(rgba(16, 185, 129, 0.25) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.theme-sunset-grid {
+  background-image: radial-gradient(rgba(249, 115, 22, 0.25) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.theme-light-grid {
+  background-image: radial-gradient(rgba(203, 213, 225, 0.8) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+

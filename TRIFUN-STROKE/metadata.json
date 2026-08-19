@@ -1,0 +1,6 @@
+{
+  "name": "Trifun Stroke",
+  "description": "Trifun Stroke - 3D Arcade game suite featuring OXO & Tic-Tac-Toe, 5x5 Number Bingo, and UNO Classic for Mobile and Web.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
